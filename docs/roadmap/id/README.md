@@ -37,6 +37,8 @@ pip install numpy datasets
 
 ## Daftar Fase Belajar
 
+0. [Prasyarat Matematika (`requirement.md`)](./requirement.md)
+   Daftar topik Aljabar Linear, Kalkulus, dan Probabilitas yang perlu dipelajari sesuai fase.
 1. [Fase 0 — Dataset & Loader (`mnist_loader.py`)](./01-dataset-dan-loader.md)
    Eksplorasi bentuk data MNIST, normalisasi piksel, one-hot encoding, dan caching ke `.npz`.
 2. [Fase 1 & 2 — Arsitektur & Forward Pass (`network.py`)](./02-arsitektur-dan-forward-pass.md)

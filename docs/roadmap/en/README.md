@@ -40,6 +40,8 @@ pip install numpy datasets
 
 ## Learning Phases
 
+0. [Math Prerequisites (`requirement.md`)](./requirement.md)
+   Linear Algebra, Calculus, and Probability topics mapped to each phase.
 1. [Phase 0 — Dataset & Loader (`mnist_loader.py`)](./01-dataset-and-loader.md)
    Explore MNIST array shapes, pixel normalization, one-hot encoding, and `.npz` caching.
 2. [Phase 1 & 2 — Architecture & Forward Pass (`network.py`)](./02-architecture-and-forward-pass.md)
