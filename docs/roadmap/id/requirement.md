@@ -51,12 +51,15 @@ Sisanya (Softmax, Logaritma, Cross-Entropy, dan Dot-Product Attention) bisa dipe
 ## Sumber Belajar & Video YouTube (Bahasa Indonesia)
 
 - **Aljabar Linear & Matriks:**
-  - **YouTube — Seri Kuliah Aljabar Linier ITB (Dr. Ahmad Muchlis):** [Tonton Playlist](https://www.youtube.com/playlist?list=PLn78JN_WJt5l8_3xP_Z4D48h4ZtW2D0X6)
-  - **YouTube (Kata Kunci):** *"Pengantar Aljabar Linear, Matriks, dan Vektor BISA AI"* atau *"Operasi Perkalian dan Transpose Matriks Bahasa Indonesia"*.
+  - **YouTube — Matematika Hebat (Playlist Matriks):** [Cari di YouTube](https://www.youtube.com/results?search_query=Matematika+Hebat+Playlist+Matriks) — Konsep dasar matriks, operasi perkalian, determinan, dan invers.
+  - **YouTube — BIG Course (Matriks):** [Cari di YouTube](https://www.youtube.com/results?search_query=BIG+Course+Matriks+Transpose) — Pembahasan transpose dan operasi matriks beserta latihan soal.
+  - **YouTube — Seri Kuliah Aljabar Linier ITB:** [Cari di YouTube](https://www.youtube.com/results?search_query=Seri+Kuliah+Aljabar+Linier+ITB+Ahmad+Muchlis) — Materi tingkat kuliah untuk pemahaman lebih mendalam.
 - **Kalkulus Dasar, Turunan & Aturan Rantai (*Chain Rule*):**
-  - **Khan Academy Bahasa Indonesia:** [id.khanacademy.org](https://id.khanacademy.org/) — Cari topik *Kalkulus Diferensial* (turunan dasar & aturan rantai).
-  - **YouTube (Kata Kunci):** *"Turunan Fungsi Komposit Aturan Rantai Bahasa Indonesia"* dan *"Turunan Parsial Kalkulus Bahasa Indonesia"*.
+  - **YouTube — Matematika Hebat (Turunan / Diferensial & Aturan Rantai):** [Cari di YouTube](https://www.youtube.com/results?search_query=Matematika+Hebat+Turunan+Aturan+Rantai)
+  - **YouTube — BIG Course (Kalkulus & Turunan):** [Cari di YouTube](https://www.youtube.com/results?search_query=BIG+Course+Turunan+Kalkulus)
+  - **YouTube — Bermatematika (Kalkulus Universitas):** [Cari di YouTube](https://www.youtube.com/results?search_query=Bermatematika+Turunan+Kalkulus)
+  - **Khan Academy Bahasa Indonesia:** [id.khanacademy.org](https://id.khanacademy.org/) — Topik *Kalkulus Diferensial* (turunan dasar & aturan rantai).
 - **Probabilitas & Statistika Dasar:**
+  - **YouTube — Matematika Hebat / BIG Course (Statistika & Peluang):** [Cari di YouTube](https://www.youtube.com/results?search_query=Distribusi+Normal+Statistika+Dasar+Bahasa+Indonesia)
   - **Khan Academy Bahasa Indonesia:** [id.khanacademy.org](https://id.khanacademy.org/) — Topik *Statistika & Peluang* (rata-rata, varians, distribusi normal).
-  - **YouTube (Kata Kunci):** *"Distribusi Normal Statistika Dasar Bahasa Indonesia"*.
 
