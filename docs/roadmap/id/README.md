@@ -51,3 +51,17 @@ pip install numpy datasets
 - Jangan lanjut ke fase berikutnya sebelum semua **Checklist Verifikasi** di fase saat ini lolos.
 - Selalu cetak `.shape` array setiap kali ragu dengan dimensi perkalian matriks.
 - Tulis kode secara modular dan hindari komentar yang hanya mengulang apa yang sudah jelas dari nama variabel/fungsi.
+
+## Sumber Belajar (Bahasa Indonesia)
+
+Gunakan referensi berbahasa Indonesia berikut sesuai topik yang sedang dipelajari:
+
+- **Dasar NumPy & Operasi Matriks (Fase 0–2):**
+  - **Kelas Terbuka (YouTube)** — Cari playlist *Belajar NumPy [Python Data Analisis]* di kanal `@KelasTerbuka` untuk memahami `ndarray`, slicing, dot product, dan broadcasting.
+- **Konsep Neural Network & Deep Learning (Fase 1–5):**
+  - **Indonesia Belajar (YouTube)** — Cari seri *Machine Learning* dan *Deep Learning* di kanal `@IndonesiaBelajar` untuk penjelasan konsep dasar jaringan saraf tiruan.
+- **Backpropagation & Chain Rule (Fase 3–4):**
+  - **Medium — Samuel Sena:** *"Pengenalan Deep Learning Part 3 : BackPropagation Algorithm"* (penjelasan alur forward pass, loss function, dan backward pass langkah demi langkah).
+  - **DQLab (`dqlab.id`):** *"Cara Kerja Backpropagation dalam Model Machine Learning"* (konsep dasar pembaruan bobot dari error).
+  - **Latihan Hitung Manual (YouTube/PDF):** Cari kata kunci *"Hitung Manual Algoritma Jaringan Saraf Tiruan Backpropagation"* untuk melihat contoh perhitungan skalar sebelum mengubahnya ke bentuk matriks NumPy.
+

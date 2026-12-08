@@ -54,3 +54,18 @@ pip install numpy datasets
 - Do not move to the next phase until every **Verification Checklist** item in the current phase passes.
 - Always print `.shape` whenever you are unsure about matrix multiplication dimensions.
 - Keep code modular and avoid redundant comments that merely restate what variable or function names already express.
+
+## Learning Resources (English)
+
+Use these English resources mapped to each topic in the roadmap:
+
+- **Dataset & NumPy Foundations (Phase 0–2):**
+  - [NumPy Quickstart](https://numpy.org/doc/stable/user/quickstart.html) & [NumPy Broadcasting](https://numpy.org/doc/stable/user/basics.broadcasting.html) — Essential for matrix multiplication and bias addition.
+  - [Hugging Face Datasets Docs](https://huggingface.co/docs/datasets/) & [`ylecun/mnist`](https://huggingface.co/datasets/ylecun/mnist) — Fetching and caching the MNIST dataset.
+- **Intuition for `[784, 16, 16, 10]` + Sigmoid + MSE (Phase 1–4):**
+  - [3Blue1Brown — Neural Networks Series](https://www.3blue1brown.com/topics/neural-networks) — Visual, mathematical walkthrough using the exact `[784, 16, 16, 10]` architecture, Sigmoid, MSE, and Gradient Descent on MNIST.
+- **Backpropagation, Gradient Checking & From-Scratch Coding (Phase 3–5):**
+  - [Stanford CS231n — Backpropagation Notes](https://cs231n.github.io/optimization-2/) — Intuitive explanation of backward gradient flow and the chain rule.
+  - [Stanford CS231n — Gradient Checks](https://cs231n.github.io/neural-networks-3/#gradcheck) — How to verify analytical gradients with finite differences.
+  - [Andrej Karpathy — Neural Networks: Zero to Hero](https://github.com/karpathy/nn-zero-to-hero) — Hands-on Python walkthrough of backpropagation and neural nets from scratch.
+
