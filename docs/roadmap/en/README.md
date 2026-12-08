@@ -63,9 +63,11 @@ Use these English resources mapped to each topic in the roadmap:
   - [NumPy Quickstart](https://numpy.org/doc/stable/user/quickstart.html) & [NumPy Broadcasting](https://numpy.org/doc/stable/user/basics.broadcasting.html) — Essential for matrix multiplication and bias addition.
   - [Hugging Face Datasets Docs](https://huggingface.co/docs/datasets/) & [`ylecun/mnist`](https://huggingface.co/datasets/ylecun/mnist) — Fetching and caching the MNIST dataset.
 - **Intuition for `[784, 16, 16, 10]` + Sigmoid + MSE (Phase 1–4):**
-  - [3Blue1Brown — Neural Networks Series](https://www.3blue1brown.com/topics/neural-networks) — Visual, mathematical walkthrough using the exact `[784, 16, 16, 10]` architecture, Sigmoid, MSE, and Gradient Descent on MNIST.
+  - [3Blue1Brown — Neural Networks Series (Web)](https://www.3blue1brown.com/topics/neural-networks)
+  - [3Blue1Brown — Neural Networks (YouTube Playlist)](https://www.youtube.com/playlist?list=PLZHQObOWTQDNU6R1_67000Dx_ZCJB-3pi) — Watch Chapters 1–4 (*But what is a neural network?*, *Gradient descent*, *Backpropagation intuitively*, and *Backpropagation calculus*). Uses the exact `[784, 16, 16, 10]` MNIST setup.
 - **Backpropagation, Gradient Checking & From-Scratch Coding (Phase 3–5):**
+  - [Andrej Karpathy — Building micrograd (YouTube)](https://www.youtube.com/watch?v=VMj-3S1tku0) — Step-by-step video coding backpropagation and an MLP from scratch in Python (*Neural Networks: Zero to Hero*, Part 1).
   - [Stanford CS231n — Backpropagation Notes](https://cs231n.github.io/optimization-2/) — Intuitive explanation of backward gradient flow and the chain rule.
   - [Stanford CS231n — Gradient Checks](https://cs231n.github.io/neural-networks-3/#gradcheck) — How to verify analytical gradients with finite differences.
-  - [Andrej Karpathy — Neural Networks: Zero to Hero](https://github.com/karpathy/nn-zero-to-hero) — Hands-on Python walkthrough of backpropagation and neural nets from scratch.
+  - [Andrej Karpathy — Neural Networks: Zero to Hero (GitHub)](https://github.com/karpathy/nn-zero-to-hero) — Companion notebooks and exercises.
 

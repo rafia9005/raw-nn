@@ -57,11 +57,11 @@ pip install numpy datasets
 Gunakan referensi berbahasa Indonesia berikut sesuai topik yang sedang dipelajari:
 
 - **Dasar NumPy & Operasi Matriks (Fase 0–2):**
-  - **Kelas Terbuka (YouTube)** — Cari playlist *Belajar NumPy [Python Data Analisis]* di kanal `@KelasTerbuka` untuk memahami `ndarray`, slicing, dot product, dan broadcasting.
+  - **YouTube — Kelas Terbuka:** [Playlists Kelas Terbuka](https://www.youtube.com/@KelasTerbuka/playlists) — Buka playlist *Belajar Numpy [Python Data Analisis] Bahasa Indonesia* untuk memahami `ndarray`, slicing, dot product, dan broadcasting.
 - **Konsep Neural Network & Deep Learning (Fase 1–5):**
-  - **Indonesia Belajar (YouTube)** — Cari seri *Machine Learning* dan *Deep Learning* di kanal `@IndonesiaBelajar` untuk penjelasan konsep dasar jaringan saraf tiruan.
+  - **YouTube — Indonesia Belajar:** [Channel Indonesia Belajar (@belajaridn)](https://www.youtube.com/@belajaridn) — Materi dasar Python Data Science, klasifikasi, hingga pengantar neural network dalam Bahasa Indonesia.
 - **Backpropagation & Chain Rule (Fase 3–4):**
+  - **YouTube (Pencarian Terarah):** Cari kata kunci *"Hitung Manual Algoritma Jaringan Saraf Tiruan Backpropagation"* atau *"Neural Networks & Backpropagation Multilayer Bahasa Indonesia"* untuk melihat penjelasan visual dan contoh perhitungan langkah demi langkah.
   - **Medium — Samuel Sena:** *"Pengenalan Deep Learning Part 3 : BackPropagation Algorithm"* (penjelasan alur forward pass, loss function, dan backward pass langkah demi langkah).
   - **DQLab (`dqlab.id`):** *"Cara Kerja Backpropagation dalam Model Machine Learning"* (konsep dasar pembaruan bobot dari error).
-  - **Latihan Hitung Manual (YouTube/PDF):** Cari kata kunci *"Hitung Manual Algoritma Jaringan Saraf Tiruan Backpropagation"* untuk melihat contoh perhitungan skalar sebelum mengubahnya ke bentuk matriks NumPy.
 
