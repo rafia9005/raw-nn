@@ -45,6 +45,8 @@ pip install numpy datasets
    Quadratic Cost (MSE), penurunan rumus gradien (*chain rule*), update mini-batch, dan *gradient checking*.
 4. [Fase 5 & 6 — Training, Evaluasi & Inference (`train.py`, `predict.py`)](./04-training-dan-inference.md)
    Training loop per epoch, pemantauan akurasi validasi, penyimpanan bobot, dan pengujian pada data test.
+5. [Fase 7–11 — Lanjut ke AI Chat Model](./05-lanjut-ke-ai-chat.md)
+   Peta lanjutan dari klasifikasi MNIST ke Softmax/Cross-Entropy, Tokenizer, Mini-GPT (Transformer), hingga SFT Chat menggunakan dataset ringan Hugging Face.
 
 ## Aturan Main Belajar Mandiri
 

@@ -48,6 +48,8 @@ pip install numpy datasets
    Quadratic Cost (MSE), gradient derivation via chain rule, mini-batch updates, and gradient checking.
 4. [Phase 5 & 6 — Training, Evaluation & Inference (`train.py`, `predict.py`)](./04-training-and-inference.md)
    Epoch training loop, validation accuracy tracking, weight persistence, and test-set inference.
+5. [Phase 7–11 — Next Steps to an AI Chat Model](./05-next-steps-to-ai-chat.md)
+   Continuation map from MNIST classification to Softmax/Cross-Entropy, Tokenizers, Mini-GPT (Transformer), and SFT Chat using lightweight Hugging Face datasets.
 
 ## Self-Study Rules
 
