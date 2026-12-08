@@ -14,54 +14,97 @@ For `sizes = [784, 16, 16, 10]`, there are 3 layer transitions ($l = 1, 2, 3$):
 | 2 (Hidden 2) | 16 | 16 | `(16, 16)` | `(1, 16)` |
 | 3 (Output) | 16 | 10 | `(16, 10)` | `(1, 10)` |
 
-### Formula & Code Mapping
-Standard Gaussian initialization (`np.random.randn`):
-
+### Formula
 $$W^{(l)} \sim \mathcal{N}(0, 1) \in \mathbb{R}^{n_{l-1} \times n_l}, \qquad b^{(l)} \sim \mathcal{N}(0, 1) \in \mathbb{R}^{1 \times n_l}$$
 
-- `self.sizes = sizes`
-- `self.num_layers = len(sizes)`
-- `self.weights`: list of 3 arrays `(n_{l-1}, n_l)`
-- `self.biases`: list of 3 arrays `(1, n_l)`
+### Step-by-Step Implementation
+```python
+import numpy as np
 
-> **Experiment Note:** Later on, you can compare convergence speed by scaling `weights` by $\frac{1}{\sqrt{n_{l-1}}}$ once the standard version works.
+
+class Network:
+    def __init__(self, sizes):
+        self.sizes = sizes
+        self.num_layers = len(sizes)
+        self.weights = [
+            np.random.randn(n_in, n_out)
+            for n_in, n_out in zip(sizes[:-1], sizes[1:])
+        ]
+        self.biases = [
+            np.random.randn(1, n_out)
+            for n_out in sizes[1:]
+        ]
+```
+**Explanation:**
+- `zip(sizes[:-1], sizes[1:])` pairs `(784, 16)`, `(16, 16)`, and `(16, 10)`.
+- `np.random.randn(n_in, n_out)` samples from a standard normal distribution ($\mu=0, \sigma=1$).
+- `biases` use shape `(1, n_out)` so NumPy broadcasts them across all `m` rows in a mini-batch `(m, n_out)`.
 
 ---
 
 ## 2. Phase 2 — Activation Function & Forward Pass
 
 ### A. Sigmoid & Its Derivative
-1. `sigmoid(z)`:
-   $$\sigma(Z) = \frac{1}{1 + e^{-Z}}$$
-   *Numerical stability tip:* Use `np.clip(z, -500, 500)` before `np.exp(-z)` to prevent overflow warnings on extreme negative values.
-2. `sigmoid_prime(z)`:
-   $$\sigma'(Z) = \sigma(Z) \odot (1 - \sigma(Z))$$
-   Where $\odot$ denotes element-wise multiplication (`*` in NumPy).
+$$\sigma(Z) = \frac{1}{1 + e^{-Z}}, \qquad \sigma'(Z) = \sigma(Z) \odot (1 - \sigma(Z))$$
 
-### B. Forward Pass (`Network.forward(X)`)
-Let $X \in \mathbb{R}^{m \times 784}$ be a mini-batch of $m$ images:
+```python
+def sigmoid(z):
+    z = np.clip(z, -500.0, 500.0)
+    return 1.0 / (1.0 + np.exp(-z))
 
-1. Set initial activation:
-   $$A^{(0)} = X \in \mathbb{R}^{m \times 784}$$
-2. For each $(W^{(l)}, b^{(l)})$ across $l = 1, 2, 3$:
-   $$Z^{(l)} = A^{(l-1)} W^{(l)} + b^{(l)} \in \mathbb{R}^{m \times n_l}$$
-   $$A^{(l)} = \sigma\left(Z^{(l)}\right) \in \mathbb{R}^{m \times n_l}$$
-   *(NumPy broadcasting automatically adds $b^{(l)}$ of shape `(1, n_l)` to every row of $A^{(l-1)} W^{(l)}$ of shape `(m, n_l)`).*
-3. Store all intermediate values:
-   - `zs = [Z^{(1)}, Z^{(2)}, Z^{(3)}]`
-   - `activations = [A^{(0)}, A^{(1)}, A^{(2)}, A^{(3)}]`
-   Both are required by Backpropagation in Phase 4.
+
+def sigmoid_prime(z):
+    s = sigmoid(z)
+    return s * (1.0 - s)
+```
+**Explanation:**
+- `np.clip(z, -500.0, 500.0)` prevents `exp(-z)` from overflowing on extreme negative values.
+- `sigmoid_prime` uses the identity $\sigma'(z) = \sigma(z)(1 - \sigma(z))$.
+
+### B. Forward Pass (`Network.forward`)
+For a mini-batch $X \in \mathbb{R}^{m \times 784}$:
+$$A^{(0)} = X, \qquad Z^{(l)} = A^{(l-1)} W^{(l)} + b^{(l)}, \qquad A^{(l)} = \sigma\left(Z^{(l)}\right)$$
+
+Add the following method to `Network`:
+```python
+    def forward(self, x):
+        activation = x
+        activations = [x]
+        zs = []
+
+        for w, b in zip(self.weights, self.biases):
+            z = activation @ w + b
+            zs.append(z)
+            activation = sigmoid(z)
+            activations.append(activation)
+
+        return activations, zs
+```
+**Explanation:**
+- `@` performs matrix multiplication (`(m, n_in) @ (n_in, n_out) -> (m, n_out)`).
+- `activations` stores `[A^(0), A^(1), A^(2), A^(3)]` (length 4) and `zs` stores `[Z^(1), Z^(2), Z^(3)]` (length 3). Both are needed for backpropagation.
 
 ---
 
 ## 3. Phase 1 & 2 Verification Checklist
 
-Test `Network([784, 16, 16, 10])` with a dummy batch `X_dummy = np.random.randn(32, 784)`:
+```python
+import numpy as np
+from network import Network, sigmoid, sigmoid_prime
 
-- [ ] `len(net.weights) == 3` and `len(net.biases) == 3`.
-- [ ] `weights` shapes: `[(784, 16), (16, 16), (16, 10)]`.
-- [ ] `biases` shapes: `[(1, 16), (1, 16), (1, 10)]`.
-- [ ] `sigmoid(0.0) == 0.5` and `sigmoid_prime(0.0) == 0.25`.
-- [ ] Output `activations[-1]` has shape `(32, 10)`.
-- [ ] All values in `activations[-1]` lie strictly in `(0.0, 1.0)`.
-- [ ] `len(activations) == 4` and `len(zs) == 3`.
+assert sigmoid(0.0) == 0.5
+assert sigmoid_prime(0.0) == 0.25
+
+net = Network([784, 16, 16, 10])
+assert [w.shape for w in net.weights] == [(784, 16), (16, 16), (16, 10)]
+assert [b.shape for b in net.biases] == [(1, 16), (1, 16), (1, 10)]
+
+x_dummy = np.random.randn(32, 784)
+activations, zs = net.forward(x_dummy)
+assert len(activations) == 4 and len(zs) == 3
+assert activations[-1].shape == (32, 10)
+assert np.all((activations[-1] > 0.0) & (activations[-1] < 1.0))
+print("Phase 1 & 2 passed!")
+```
+
+- [ ] All `assert` statements above pass without errors.

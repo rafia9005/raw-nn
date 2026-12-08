@@ -4,58 +4,128 @@
 
 ---
 
-## 1. Fase 5 — Evaluasi & Training Loop (`network.py` & `train.py`)
+## 1. Fase 5 — Evaluasi, Persistensi & Training Loop
 
 ### A. Method Tambahan di `network.py`
-1. `Network.predict(X)`:
-   - Jalankan `activations, _ = self.forward(X)`
-   - Kembalikan indeks kelas dengan aktivasi tertinggi: `np.argmax(activations[-1], axis=1)` dengan shape `(N,)`.
-2. `Network.evaluate(X, y_labels)`:
-   - Bandingkan hasil `self.predict(X)` dengan `y_labels` (integer label `0..9`):
-     $$\text{Akurasi} = \frac{1}{N} \sum_{i=1}^{N} \mathbb{I}\left(\hat{y}_i = y_i\right)$$
-3. `Network.save(filepath)` & `Network.load(filepath)`:
-   - Simpan semua array `weights` dan `biases` ke file `.npz` menggunakan `np.savez` (misalnya dengan key `w0, w1, w2, b0, b1, b2`) agar tidak bergantung pada `pickle`.
+Tambahkan 4 method berikut ke dalam class `Network`:
 
-### B. Alur Training di `train.py`
-Pada setiap epoch `1..epochs`:
-1. Acak urutan data training menggunakan indeks permutasi (`perm = np.random.permutation(len(X_train))`).
-2. Potong `X_train[perm]` dan `y_train[perm]` menjadi mini-batch berukuran `batch_size`.
-3. Panggil `net.update_mini_batch(X_batch, y_batch, lr)` untuk setiap mini-batch.
-4. Di akhir epoch, hitung `train_loss` dan `val_acc = net.evaluate(X_val, y_val)` lalu cetak progresnya.
-5. Setelah semua epoch selesai, simpan model ke `model_weights.npz`.
+```python
+    def predict(self, x):
+        activations, _ = self.forward(x)
+        return np.argmax(activations[-1], axis=1)
 
-### Rekomendasi Hyperparameter Awal
-Untuk arsitektur `[784, 16, 16, 10]` dengan **Sigmoid + MSE** (tanpa faktor 2 di turunan):
-- `epochs = 30`
-- `batch_size = 10` (atau `32`)
-- `lr = 3.0` *(Sigmoid memiliki turunan maksimum `0.25`, sehingga learning rate yang relatif besar seperti `1.0–3.0` membantu bobot belajar cepat pada MSE)*
+    def evaluate(self, x, y_labels):
+        return float(np.mean(self.predict(x) == y_labels))
+
+    def save(self, filepath):
+        params = {}
+        for i, (w, b) in enumerate(zip(self.weights, self.biases)):
+            params[f"w{i}"] = w
+            params[f"b{i}"] = b
+        np.savez(filepath, **params)
+
+    def load(self, filepath):
+        with np.load(filepath) as data:
+            self.weights = [data[f"w{i}"] for i in range(len(self.weights))]
+            self.biases = [data[f"b{i}"] for i in range(len(self.biases))]
+```
+**Penjelasan:**
+- `np.argmax(activations[-1], axis=1)` mengambil indeks neuron (digit `0–9`) dengan nilai aktivasi terbesar untuk setiap baris gambar.
+- `save` dan `load` menyimpan array bobot/bias ke format `.npz` dengan key `w0, w1, w2, b0, b1, b2` tanpa `pickle`.
+
+### B. Script Training (`train.py`)
+```python
+import numpy as np
+from mnist_loader import load_data
+from network import Network
+
+
+def main():
+    np.random.seed(42)
+    x_train, y_train, x_val, y_val, _, _ = load_data()
+
+    net = Network([784, 16, 16, 10])
+    epochs = 30
+    batch_size = 10
+    lr = 3.0
+
+    print(f"Akurasi awal (sebelum training): {net.evaluate(x_val, y_val) * 100:.2f}%")
+
+    n_samples = len(x_train)
+    for epoch in range(1, epochs + 1):
+        perm = np.random.permutation(n_samples)
+        x_shuffled = x_train[perm]
+        y_shuffled = y_train[perm]
+
+        for start in range(0, n_samples, batch_size):
+            x_batch = x_shuffled[start : start + batch_size]
+            y_batch = y_shuffled[start : start + batch_size]
+            net.update_mini_batch(x_batch, y_batch, lr)
+
+        val_acc = net.evaluate(x_val, y_val)
+        sample_loss = net.compute_loss(net.forward(x_train[:1000])[0][-1], y_train[:1000])
+        print(f"Epoch {epoch:2d}/{epochs} | Loss: {sample_loss:.4f} | Val Acc: {val_acc * 100:.2f}%")
+
+    net.save("model_weights.npz")
+    print("Model tersimpan ke model_weights.npz")
+
+
+if __name__ == "__main__":
+    main()
+```
+**Penjelasan:**
+- `np.random.permutation(n_samples)` mengacak urutan data di awal setiap epoch agar SGD tidak menghafal urutan batch.
+- `lr = 3.0` tergolong besar karena turunan maksimum Sigmoid hanya `0.25` dan loss MSE tanpa faktor `2` menghasilkan gradien yang relatif kecil.
 
 ---
 
 ## 2. Fase 6 — Inference (`predict.py`)
 
-Script `predict.py` berdiri sendiri untuk menguji model yang sudah dilatih:
-1. Muat data test (`X_test`, `y_test`) dari `mnist_loader.py`.
-2. Inisialisasi `Network([784, 16, 16, 10])` lalu muat bobot dari `model_weights.npz`.
-3. Hitung dan cetak akurasi keseluruhan pada `X_test` (10.000 gambar).
-4. Ambil 5–10 sampel acak dari `X_test`, tampilkan vektor aktivasi output (atau nilai confidence per digit `0–9`), prediksi `argmax`, dan label aslinya.
+```python
+import numpy as np
+from mnist_loader import load_data
+from network import Network
+
+
+def main():
+    _, _, _, _, x_test, y_test = load_data()
+
+    net = Network([784, 16, 16, 10])
+    net.load("model_weights.npz")
+
+    test_acc = net.evaluate(x_test, y_test)
+    print(f"Akurasi Test Set (10.000 gambar): {test_acc * 100:.2f}%\n")
+
+    indices = np.random.choice(len(x_test), size=5, replace=False)
+    activations, _ = net.forward(x_test[indices])
+    preds = np.argmax(activations[-1], axis=1)
+
+    for idx, pred, probs in zip(indices, preds, activations[-1]):
+        conf = probs[pred]
+        print(f"Index {idx:4d} | Prediksi: {pred} (aktivasi: {conf:.4f}) | Asli: {y_test[idx]}")
+
+
+if __name__ == "__main__":
+    main()
+```
 
 ---
 
 ## 3. Checklist Verifikasi Fase 5 & 6
 
-- [ ] Akurasi sebelum training (epoch 0) berada di sekitar `~10%` (tebakan acak 10 kelas).
-- [ ] `train_loss` menurun secara konsisten selama 30 epoch.
-- [ ] Akurasi validasi (`val_acc`) menembus **`> 90%`** (target realistis untuk `[784, 16, 16, 10]` Sigmoid + MSE adalah **~93%–95%**).
-- [ ] File `model_weights.npz` tersimpan dan bisa dimuat kembali oleh `predict.py` tanpa menjalankan ulang training.
-- [ ] Akurasi pada `X_test` sebanding dengan `val_acc` (selisih wajar `~0.5%–1.5%`).
+Jalankan `python train.py` lalu `python predict.py`:
+
+- [ ] Akurasi sebelum training (epoch 0) berada di sekitar `~10%`.
+- [ ] `Loss` menurun konsisten selama 30 epoch.
+- [ ] `Val Acc` menembus **`> 90%`** (target realistis untuk `[784, 16, 16, 10]` Sigmoid + MSE adalah **~93%–95%**).
+- [ ] File `model_weights.npz` terbuat dan berhasil dimuat oleh `predict.py`.
+- [ ] Akurasi `Test Set` di `predict.py` sebanding dengan `Val Acc` (selisih wajar `~0.5%–1.5%`).
 
 ---
 
 ## 4. Ide Eksperimen Lanjutan (Setelah Semua Selesai)
 
-Setelah versi dasar berjalan baik, Anda bisa mencoba memodifikasi satu variabel dalam satu waktu untuk memahami dampaknya:
-1. Mengubah inisialisasi bobot menjadi `np.random.randn(...) / np.sqrt(n_in)`.
-2. Membandingkan `batch_size` (`1` vs `10` vs `64` vs `256`).
-3. Menambah ukuran hidden layer (misal `[784, 64, 64, 10]`) dan melihat perbedaannya pada akurasi serta waktu training.
-4. Mengganti Quadratic Cost (MSE) dengan Cross-Entropy Loss untuk melihat efeknya terhadap *learning slowdown* pada Sigmoid.
+1. Ubah inisialisasi bobot menjadi `np.random.randn(n_in, n_out) / np.sqrt(n_in)`.
+2. Bandingkan `batch_size` (`1` vs `10` vs `64` vs `256`).
+3. Perbesar hidden layer menjadi `[784, 64, 64, 10]` dan amati perubahan akurasi & durasi training.
+4. Ganti Quadratic Cost (MSE) dengan Cross-Entropy Loss untuk melihat efeknya terhadap *learning slowdown* pada Sigmoid.
