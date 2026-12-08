@@ -1,0 +1,56 @@
+# Learning Roadmap: Neural Network from Scratch (Python + NumPy)
+
+This documentation is a self-study guide for building a Multi-Layer Perceptron (MLP) from scratch without any ML frameworks (no PyTorch, TensorFlow, or Scikit-Learn), using the **MNIST** dataset from Hugging Face (`ylecun/mnist`).
+
+## Project Specifications
+
+- **Architecture:** MLP `[784, 16, 16, 10]`
+- **Activation:** Sigmoid
+- **Loss Function:** Quadratic Cost (Mean Squared Error)
+- **Optimizer:** Mini-batch Stochastic Gradient Descent (SGD)
+- **Dataset:** [`ylecun/mnist`](https://huggingface.co/datasets/ylecun/mnist) (28x28 grayscale handwritten digits, 10 classes `0–9`)
+- **Matrix Convention:** Batch-first / row-major `(batch_size, features)`
+
+## Target Project Structure
+
+```text
+raw-nn/
+├── data/
+│   └── mnist.npz              # Local cache downloaded from Hugging Face
+├── docs/
+│   └── roadmap/
+│       ├── en/                # English roadmap (this guide)
+│       └── id/                # Indonesian roadmap
+├── mnist_loader.py            # Fetch ylecun/mnist, normalize, one-hot encode, split
+├── network.py                 # Network class: init, forward, loss, backprop, SGD
+├── train.py                   # Training loop, mini-batching, evaluation, save weights
+├── predict.py                 # Load saved weights & run inference on test data
+└── model_weights.npz          # Saved weights & biases after training
+```
+
+## Environment Setup
+
+The neural network core (`network.py`, `train.py`, `predict.py`) uses only the **Python standard library + `numpy`**. The `datasets` library is used once in `mnist_loader.py` to fetch `ylecun/mnist` and cache it locally as `data/mnist.npz`.
+
+```bash
+python -m venv .venv
+source .venv/bin/activate
+pip install numpy datasets
+```
+
+## Learning Phases
+
+1. [Phase 0 — Dataset & Loader (`mnist_loader.py`)](./01-dataset-and-loader.md)
+   Explore MNIST array shapes, pixel normalization, one-hot encoding, and `.npz` caching.
+2. [Phase 1 & 2 — Architecture & Forward Pass (`network.py`)](./02-architecture-and-forward-pass.md)
+   Weight/bias initialization for `[784, 16, 16, 10]`, Sigmoid activation, and forward signal propagation.
+3. [Phase 3 & 4 — Loss, Backpropagation & SGD (`network.py`)](./03-loss-and-backpropagation.md)
+   Quadratic Cost (MSE), gradient derivation via chain rule, mini-batch updates, and gradient checking.
+4. [Phase 5 & 6 — Training, Evaluation & Inference (`train.py`, `predict.py`)](./04-training-and-inference.md)
+   Epoch training loop, validation accuracy tracking, weight persistence, and test-set inference.
+
+## Self-Study Rules
+
+- Do not move to the next phase until every **Verification Checklist** item in the current phase passes.
+- Always print `.shape` whenever you are unsure about matrix multiplication dimensions.
+- Keep code modular and avoid redundant comments that merely restate what variable or function names already express.
