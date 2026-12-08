@@ -45,3 +45,18 @@ Untuk menyelesaikan **Fase 0–6 (MNIST MLP)**, Anda hanya butuh:
 2. Paham **turunan dasar** ($x^2 \to 2x$) dan **Chain Rule**.
 
 Sisanya (Softmax, Logaritma, Cross-Entropy, dan Dot-Product Attention) bisa dipelajari sambil jalan saat masuk ke **Fase 7–11**.
+
+---
+
+## Sumber Belajar & Video YouTube (Bahasa Indonesia)
+
+- **Aljabar Linear & Matriks:**
+  - **YouTube — Seri Kuliah Aljabar Linier ITB (Dr. Ahmad Muchlis):** [Tonton Playlist](https://www.youtube.com/playlist?list=PLn78JN_WJt5l8_3xP_Z4D48h4ZtW2D0X6)
+  - **YouTube (Kata Kunci):** *"Pengantar Aljabar Linear, Matriks, dan Vektor BISA AI"* atau *"Operasi Perkalian dan Transpose Matriks Bahasa Indonesia"*.
+- **Kalkulus Dasar, Turunan & Aturan Rantai (*Chain Rule*):**
+  - **Khan Academy Bahasa Indonesia:** [id.khanacademy.org](https://id.khanacademy.org/) — Cari topik *Kalkulus Diferensial* (turunan dasar & aturan rantai).
+  - **YouTube (Kata Kunci):** *"Turunan Fungsi Komposit Aturan Rantai Bahasa Indonesia"* dan *"Turunan Parsial Kalkulus Bahasa Indonesia"*.
+- **Probabilitas & Statistika Dasar:**
+  - **Khan Academy Bahasa Indonesia:** [id.khanacademy.org](https://id.khanacademy.org/) — Topik *Statistika & Peluang* (rata-rata, varians, distribusi normal).
+  - **YouTube (Kata Kunci):** *"Distribusi Normal Statistika Dasar Bahasa Indonesia"*.
+

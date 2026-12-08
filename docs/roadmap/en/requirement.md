@@ -45,3 +45,17 @@ To complete **Phases 0–6 (MNIST MLP)**, you only need:
 2. Basic **derivatives** ($x^2 \to 2x$) and the **Chain Rule**.
 
 The rest (Softmax, Logarithms, Cross-Entropy, and Dot-Product Attention) can be learned as you go in **Phases 7–11**.
+
+---
+
+## Learning Resources & YouTube Videos (English)
+
+- **Linear Algebra & Matrices:**
+  - **YouTube — 3Blue1Brown (*Essence of Linear Algebra*):** [Watch Playlist](https://www.youtube.com/playlist?list=PLZHQObOWTQDPD3MizzM2xVFitgF8hE_ab) — Best visual intuition for vectors, matrices, and matrix multiplication.
+  - **Khan Academy:** [khanacademy.org/math/linear-algebra](https://www.khanacademy.org/math/linear-algebra) — Practice exercises on matrix operations and transposes.
+- **Differential Calculus & Chain Rule:**
+  - **YouTube — 3Blue1Brown (*Essence of Calculus*):** [Watch Playlist](https://www.youtube.com/playlist?list=PL0-GT3co4r2wlh6UHTUeQsrf3mlS2lk6x) — Especially Chapter 4 (*Visualizing the chain rule and product rule*).
+  - **Khan Academy:** [khanacademy.org/math/differential-calculus](https://www.khanacademy.org/math/differential-calculus)
+- **Probability, Softmax & Cross-Entropy (Phases 7–11):**
+  - **YouTube — StatQuest with Josh Starmer:** [Channel (@statquest)](https://www.youtube.com/@statquest) — Watch *Neural Networks Part 5: ArgMax and SoftMax*, *Part 6: Cross Entropy*, and *Part 7: Cross Entropy Derivatives and Backpropagation*.
+
